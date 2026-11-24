@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Flow from './Flow'
 import Icon from './Icon'
 import InlineText from './InlineText'
@@ -29,9 +29,22 @@ function Media({ media }) {
   )
 }
 
-export default function WorkCard({ work }) {
+export default function WorkCard({ work, flip }) {
+  // 画面に入ったら、ふわっと現れる(動きを減らす設定のときは、CSS 側で動かさない)
+  const ref = useRef(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    const observer = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setShown(true); observer.disconnect() }
+    }, { threshold: 0.12 })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  const cls = ['work', work.featured && 'featured', work.media && 'has-media', flip && 'flip', 'reveal', shown && 'is-in'].filter(Boolean).join(' ')
   return (
-    <article className={work.featured ? 'work featured' : 'work'}>
+    <article className={cls} ref={ref}>
       <Media media={work.media} />
       <div className="work-body">
         <div className="work-head">

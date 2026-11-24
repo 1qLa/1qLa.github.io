@@ -48,11 +48,12 @@ export default function Hero() {
           <div className="tv-antenna" aria-hidden="true"><i /><i /><b /></div>
           <div className="tv-body">
             <div className="tv-screen">
+              <i className="tv-flash" aria-hidden="true" />
               <span className="tv-ch" aria-hidden="true">CH 01</span>
-              <p className="eyebrow">▶ PORTFOLIO</p>
-              <h1>金島拓矢</h1>
-              <p className="aim">クラウドセキュリティエンジニア志望</p>
-              <p className="school">ECCコンピュータ専門学校 ／ 2028年卒業予定</p>
+              <p className="eyebrow type" style={{ '--n': 10, '--d': '1.1s' }}>▶ PORTFOLIO</p>
+              <h1 className="type" style={{ '--n': 4, '--d': '1.6s' }}>金島拓矢</h1>
+              <p className="aim type" style={{ '--n': 17, '--d': '2.2s' }}>クラウドセキュリティエンジニア志望</p>
+              <p className="school type" style={{ '--n': 24, '--d': '3.1s' }}>ECCコンピュータ専門学校 ／ 2028年卒業予定<span className="cursor" aria-hidden="true" /></p>
             </div>
             <div className="tv-side" aria-hidden="true">
               <span className="knob" />
