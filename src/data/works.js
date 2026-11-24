@@ -2,6 +2,7 @@ import nfcLight from '../assets/works/nfc_light.png'
 import calendarEpaper from '../assets/works/calendar_epaper.png'
 import { siGithub } from 'simple-icons'
 import { genericPlay } from './icons'
+import { driftArch, mcpArch } from './arch'
 
 // role は [項目名, 内容] の組のリスト(開発期間・担当・状況・形態など)。内容は、各 GitHub リポジトリの README か、
 // 本人から聞いたことだけを書く(推測で書かない)。分からない項目は書かない。
@@ -16,30 +17,24 @@ export const works = [
     featured: true,
     tag: { label: '志望分野に近い作品' },
     title: 'AWS Drift Detection and Slack Alerts',
-    stack: 'Terraform / AWS (CloudTrail, EventBridge, SNS, SQS, Lambda, KMS) / Python',
+    stack: 'Terraform / AWS (Config, CloudTrail, EventBridge, SNS, SQS, Lambda, DynamoDB, Cognito, API Gateway, AgentCore Gateway, Secrets Manager) / Python',
     role: [
       ['形態', 'ゼミでの個人研究'],
+      ['開発期間', '2026年6月〜(後期も継続中)'],
+      ['状況', '後期の拡張を開発中(検知・申告・承認・調査は、動作確認済み)'],
     ],
+    // 出典: GitHub 1qLa/aws_Terraform の feature/auth-extension ブランチ(progress.md、確認日 2026-11-24)。main の README は前期の内容。
     body: [
       'Terraformは、AWSコンソールで手作業された変更(例: セキュリティグループの開放)に、次に `terraform plan` を実行するまで気づけません。このシステムは、そうした手動変更をすぐに検知してSlackに通知し、管理外の変更を早く見つけます。',
-      {
-        flow: {
-          label: '構成: CloudTrail、EventBridge、SNS、SQS、Lambda、Slackの順に流れる',
-          steps: [
-            ['CloudTrail', 'API操作を記録'],
-            ['EventBridge', '変更を絞り込む'],
-            ['SNS', '通知を振り分ける'],
-            ['SQS', 'ためて再送に備える'],
-            ['Lambda', 'メッセージを整える'],
-            ['Slack', 'チームに通知'],
-          ],
-        },
-      },
+      '後期は、検知した変更を「誰が」「なぜ」まで残す形に広げています。変更は、操作したIAMユーザーとともに台帳(DynamoDB)に記録します。',
+      '変更した本人は、Cognitoでログインして理由を申告します。承認は、申告者より権限が高いグループの人が行い、申告者本人は承認できません。',
+      '記録した履歴と現在の設定は、AgentCore Gateway経由の調査Toolで、権限のあるグループの人が、Claude Codeから確認できます。',
     ],
     note: {
       label: 'セキュリティ上の工夫',
-      text: 'Lambdaの環境変数に置くSlack Webhook URLは、AWS KMSで暗号化しています。',
+      text: '承認は、申告者本人にはできません。調査は、権限のあるグループの人だけが、入口で許可されます。',
     },
+    arch: driftArch,
     links: [
       { label: 'GitHub', href: 'https://github.com/1qLa/aws_Terraform', icon: siGithub },
     ],
@@ -58,6 +53,7 @@ export const works = [
       'AIクライアントは、MCPで認証つきのサーバーにつなぐとき、OAuth 2.1 の手順を自動で進めます。ただし、手順のどこまで対応しているかはAIごとに違い、「つながらない」「つながるが安全でない」といった差が出ます。',
       'この作品は、診断用のMCPサーバーと認可サーバーにAIから接続してもらい、すべての通信を記録します。記録は、MCP仕様(2025-06-18版)に基づくルールで、AIを使わずに、確認項目ごとに合否を付けます。',
     ],
+    arch: mcpArch,
     // リポジトリが非公開のため、リンクは載せない(公開したら GitHub のリンクを足す)。
   },
   {

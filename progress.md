@@ -119,3 +119,13 @@
 - 2026-11-19: スマホ幅のトップ(PCの画面を縮小する方式、コミット 02878bd)を、本人が実機で確認し、問題なしとのこと。
 - 2026-11-24(本人の依頼、未コミット): 参考サイト https://yaso-design13.github.io/ (確認日 2026-11-24、公開されている HTML/CSS/JS を読んだ)のように、各作品を大きく見せ、トップにも動きを付けた。作り方を真似るのではなく、考え方だけ取り入れた(コードは写していない)。(1) Works: 作品を1列にし、画像・3Dのある作品は、広い画面(861px以上)で画像と文章を左右に並べ、1つおきに左右を入れ替える。画面に入ったら、下からふわっと現れる(WorkCard.jsx の IntersectionObserver と .reveal)。(2) トップ: テレビの電源が入り(縦に広がる)、画面の文字が1行ずつ打たれ、カーソルが点滅する。アンテナがゆれ、「制作物を見る」ボタンが上下する。動きを減らす設定(prefers-reduced-motion)のときは、すべて止めて、最初から表示する。
 - 確認: lint、テスト(25件)、ビルドが通った。Chrome をリモート操作して、実時間で待ってから撮り、PC幅(1100px)とスマホ幅(390px)で、文字が打たれて全部表示されること、作品が左右交互に並ぶことを確認した。実機での確認はまだ。
+- 2026-11-24(本人の依頼、未コミット): ゼミの研究のカード(works.js の aws-drift)を、後期の内容に更新した。出典: https://github.com/1qLa/aws_Terraform の feature/auth-extension ブランチ(直近のコミット 703221a、2026-11-23。main の README は前期の内容のまま)。progress.md と、monitoring.tf・config.tf を読んだ(確認日 2026-11-24)。
+- 更新したところ: 使用技術(Config、DynamoDB、Cognito、API Gateway、AgentCore Gateway、Secrets Manager を追加、KMS を外した)、開発期間(2026年6月〜、コミット履歴の最初が 2026-06-08)、状況(後期の拡張を開発中、検知・申告・承認・調査は動作確認済み)、本文(台帳への記録、Cognito で申告、権限が上のグループが承認、調査 Tool)、構成の流れ(Config → EventBridge → SNS → SQS → Lambda → AgentCore Gateway)、「セキュリティ上の工夫」。
+- 外したもの: 前期の「Lambda の環境変数の Slack Webhook URL を KMS で暗号化」。後期は Webhook を Lambda から外し、Slack の bot token を Secrets Manager に置くため、事実と合わなくなった。
+- 書いていないこと(本人の判断): 最上位のグループだけは、同じ最上位の別の人も承認できる例外、Slack のチャンネルや各種 ID、費用を抑えるために Config の記録対象を SG だけに絞ったこと、権限不足で管理者に依頼した経緯。
+- 確認: lint、テスト(25件)、ビルドが通った。Chrome の画面で、カードの表示が崩れていないことを確認した。
+- 2026-11-24(本人の依頼、未コミット): ゼミ(aws-drift)と就活作品(MCP Authorization Checker)のカードに、構成図を、階層ごとに切り替えて載せた(「全体」のタブと、領域別のタブ。全体の図の領域の箱を押しても切り替わる)。決めたこと(本人の選択): タブは「全体 → 領域別」、MCP の図は概要レベルに絞って載せる(非公開リポジトリの図を公開してよいと本人が答えた。ドメイン名・アカウント・ARN は載せない)。
+- 図の作り方: 本人が最初に選んだ「既存のPNGを使う」は、使えなかった。リポジトリの architecture/png の4枚は 2026-11-05 版で、11-23 の設計(Gateway を通知用・調査用に分けたこと、Secrets Manager、最上位の例外)が入っていなかった。最新の drafts/drift-notifier-zones.drawio(ea5093c、2026-11-23)は、ここに draw.io がなく、PNG に書き出せない。そのため、本人の同意を得て「サイト用に描き直す」にした。箱と矢印のデータ(src/data/arch.js)から SVG を描く(src/components/ArchDiagram.jsx、ArchTabs.jsx)。AWS の公式アイコンは使っていない(利用条件の記述が、公式ページに正式なライセンス条文として載っていないため。sources/aws-icons/README.md)。
+- 出典(確認日 2026-11-24): ゼミ = https://github.com/1qLa/aws_Terraform の feature/auth-extension ブランチ drafts/drift-notifier-zones.drawio。就活作品 = https://github.com/1qLa/mcp-authorization-checker (非公開)の develop ブランチ architecture/mcp-authz-probe.drawio。MCP の図の下に「設計図です。開発中のため、すべてが実装済みではありません。」と書いた。
+- 変えたこと: ゼミのカードにあった旧「構成」の流れ(6つの箱)は、検知タブの図に置き換えて外した。
+- 確認: lint、テスト(25件)、ビルドが通った。Chrome をリモート操作して、PC幅(1100px)で全タブ(ゼミ5、MCP4)を撮り、箱・矢印・番号が重ならないことを確認。スマホ幅(390px)は、図が横スクロールになる(文字が小さくなりすぎないように、最小幅 720px)。実機での確認はまだ。

@@ -166,6 +166,38 @@ section { padding: 52px 0 4px; }
 .note b { margin-right: .3em; }
 .work code { padding: 0 5px; background: var(--beige); border: 1px solid var(--tan); font-family: inherit; font-size: .9em; }
 
+/* ---- 構成図(階層ごとに切り替える) ---- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.arch { padding: 16px 22px 22px; border-top: 3px solid var(--ink); background: var(--beige); }
+.arch-title { margin: 0 0 8px; font-size: .85rem; line-height: 1.6; color: var(--muted); }
+.arch-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.arch-tab { padding: 1px 14px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: inherit; font-size: .88rem; line-height: 1.7; cursor: pointer; }
+.arch-tab:hover { background: var(--card); }
+.arch-tab.is-on { background: var(--green); color: #fff; }
+.arch-panel { padding: 12px; border: 2px solid var(--ink); background: var(--card); }
+.arch-lead { margin: 0 0 6px; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+.arch-hint { display: none; margin: 0 0 4px; color: var(--muted); font-size: .75rem; line-height: 1.5; }
+.arch-scroll { overflow-x: auto; }
+@media (max-width: 780px) { .arch-hint { display: block; } }
+.arch-scroll svg { display: block; width: 100%; min-width: 720px; height: auto; font-family: inherit; }
+.arch-diagram .node rect { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
+.arch-diagram .node text { fill: var(--ink); font-size: 14px; }
+.arch-diagram .node text.sub { fill: var(--muted); font-size: 12px; }
+.arch-diagram .node.ext rect { fill: var(--beige); stroke-dasharray: 5 4; stroke-width: 2; }
+.arch-diagram .node.zone rect { fill: var(--green-soft); }
+.arch-diagram .node.zone text { font-size: 13px; }
+.arch-diagram .node.zone text:first-of-type { font-size: 15px; }
+.arch-diagram .node.go { cursor: pointer; }
+.arch-diagram .node.go:hover rect { fill: #c9ecd9; stroke-width: 3.5; }
+.arch-diagram .node.go:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.arch-diagram .edge polyline { fill: none; stroke: var(--ink); stroke-width: 2; }
+.arch-diagram .edge text { fill: var(--ink); font-size: 13px; }
+.arch-diagram .edge.auth polyline { stroke: #b8434f; stroke-dasharray: 6 4; }
+.arch-diagram .edge.auth text { fill: #b8434f; }
+.arch-notes { margin: 10px 0 0; padding: 0; list-style: none; font-size: .82rem; line-height: 1.7; }
+.arch-notes li { margin: 0 0 4px; }
+.arch-caption { margin: 10px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+
 /* ---- Contact ---- */
 .contact-row { display: flex; align-items: flex-end; gap: 16px; }
 .contact-row .panel { flex: 1; min-width: 0; }
@@ -200,6 +232,7 @@ section { padding: 52px 0 4px; }
   .site-header nav { gap: 14px; font-size: .88rem; }
   .panel { padding: 16px 16px; }
   .work-body { padding: 16px 16px 20px; }
+  .arch { padding: 14px 16px 18px; }
   .contact-row { flex-direction: column; align-items: flex-start; }
   .contact-row .panel { width: 100%; }
 }

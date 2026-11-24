@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import ArchTabs from './ArchTabs'
 import Flow from './Flow'
 import Icon from './Icon'
 import InlineText from './InlineText'
@@ -78,6 +79,7 @@ export default function WorkCard({ work, flip }) {
           </div>
         )}
       </div>
+      {work.arch && <ArchTabs arch={work.arch} />}
     </article>
   )
 }
