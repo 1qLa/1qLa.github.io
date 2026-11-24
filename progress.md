@@ -129,3 +129,4 @@
 - 出典(確認日 2026-11-24): ゼミ = https://github.com/1qLa/aws_Terraform の feature/auth-extension ブランチ drafts/drift-notifier-zones.drawio。就活作品 = https://github.com/1qLa/mcp-authorization-checker (非公開)の develop ブランチ architecture/mcp-authz-probe.drawio。MCP の図の下に「設計図です。開発中のため、すべてが実装済みではありません。」と書いた。
 - 変えたこと: ゼミのカードにあった旧「構成」の流れ(6つの箱)は、検知タブの図に置き換えて外した。
 - 確認: lint、テスト(25件)、ビルドが通った。Chrome をリモート操作して、PC幅(1100px)で全タブ(ゼミ5、MCP4)を撮り、箱・矢印・番号が重ならないことを確認。スマホ幅(390px)は、図が横スクロールになる(文字が小さくなりすぎないように、最小幅 720px)。実機での確認はまだ。
+- 2026-11-24(本人の依頼、未コミット): タブのアイコン(ファビコン)を設定した。素材は、サイトの猫のスプライト(src/assets/cat-sprite.png の座っている猫、4コマ目)の顔のまわり 24x24 を、ドット絵のまま拡大して、背景 #f6e6cf にのせたもの。public/favicon.png(64x64)と public/apple-touch-icon.png(180x180、ホーム画面用)、index.html に link を追加。確認: lint とビルドが通り、dist に出力され、プレビューで 200(image/png)。ブラウザのタブでの見え方は、まだ見ていない。
