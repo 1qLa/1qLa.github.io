@@ -76,13 +76,11 @@ export const works = [
   },
   {
     id: 'lightouch',
-    tag: { label: '開発中', kind: 'wip' },
     title: 'LighTouch',
     stack: 'Kotlin (Android) / ESP32-C3 / PN532 / BLE',
     role: [
       ['開発期間', '約4〜5ヶ月'],
       ['担当', 'マイコンへの書き込み(NFC認証・BLE通信・ライト制御)'],
-      ['状況', '開発中(動作検証と、アプリとの連携を進行中)'],
     ],
     media: { kind: 'image', src: nfcLight, alt: 'LighTouchのタイトルスライド', width: 1440, height: 810 },
     body: [
