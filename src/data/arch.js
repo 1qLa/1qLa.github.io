@@ -2,7 +2,7 @@
 // 'zone' は領域の箱(go を付けると、押すとその領域の図に切り替わる)。矢印の kind: 'auth' はログイン・トークンの経路。
 // 矢印の text は番号だけにして、意味は notes に書く(図が細かくなりすぎないように)。
 
-// ---- ゼミ(AWS Drift Detection)---- 出典: GitHub 1qLa/aws_Terraform の feature/auth-extension ブランチ
+// ---- ゼミ研究(構成ドリフトの早期検知・通知手法に関する研究)---- 出典: GitHub 1qLa/aws_Terraform の feature/auth-extension ブランチ
 // drafts/drift-notifier-zones.drawio(2026-11-23 版、確認日 2026-11-24)の4ページを、サイト用に描き直した。
 export const driftArch = {
   tabs: [
@@ -157,7 +157,7 @@ export const driftArch = {
   ],
 }
 
-// ---- 就活作品(MCP Authorization Checker)---- 出典: GitHub 1qLa/mcp-authorization-checker(非公開)の develop ブランチ
+// ---- 就活作品(AuthZ Probe。リポジトリ名は mcp-authorization-checker)---- 出典: GitHub 1qLa/mcp-authorization-checker(非公開)の develop ブランチ
 // architecture/mcp-authz-probe.drawio(確認日 2026-11-24)のうち、概要だけを描き直した。
 // ドメイン名・アカウント・ARN などは載せない。開発中のため、設計図であることを caption に書く。
 export const mcpArch = {

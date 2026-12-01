@@ -1,5 +1,10 @@
 import nfcLight from '../assets/works/nfc_light.png'
 import calendarEpaper from '../assets/works/calendar_epaper.png'
+import lightouchDemo from '../assets/works/lightouch_demo.mp4'
+import lightouchDemoPoster from '../assets/works/lightouch_demo_poster.jpg'
+import lightouchUsage from '../assets/works/lightouch_usage.jpg'
+import epaperDemo from '../assets/works/calendar_epaper_demo.mp4'
+import epaperDemoPoster from '../assets/works/calendar_epaper_demo_poster.jpg'
 import { siGithub } from 'simple-icons'
 import { genericPlay } from './icons'
 import { driftArch, mcpArch } from './arch'
@@ -10,16 +15,16 @@ import { driftArch, mcpArch } from './arch'
 // リンクの icon があれば、ラベルの前にロゴを表示する。primary は、目立つ(緑の)ボタンにする。
 // 発表スライドのリンクは載せない(各 GitHub リポジトリの README にある)。
 // 本文(body)は、文字列なら段落、{ flow } なら構成図。文中の `…` はコード表記になる。
-// media.kind: 'scene' は桃太郎の3D表示、'image' は画像。media がなければ文章だけのカード。
+// media.kind: 'scene' は桃太郎の3D表示、'image' は画像、'slides' は画像・動画を切り替えて見せる(slides の各要素は kind: 'image' か 'video')。media がなければ文章だけのカード。
 export const works = [
   {
     id: 'aws-drift',
     featured: true,
     tag: { label: '志望分野に近い作品' },
-    title: 'AWS Drift Detection and Slack Alerts',
+    title: '構成ドリフトの早期検知・通知手法に関する研究',
     stack: 'Terraform / AWS (Config, CloudTrail, EventBridge, SNS, SQS, Lambda, DynamoDB, Cognito, API Gateway, AgentCore Gateway, Secrets Manager) / Python',
     role: [
-      ['形態', 'ゼミでの個人研究'],
+      ['形態', 'ゼミ研究'],
       ['開発期間', '2026年6月〜(後期も継続中)'],
       ['状況', '後期の拡張を開発中(検知・申告・承認・調査は、動作確認済み)'],
     ],
@@ -42,10 +47,9 @@ export const works = [
   {
     id: 'mcp-authorization-checker',
     tag: { label: '開発中', kind: 'wip' },
-    title: 'MCP Authorization Checker',
+    title: 'AuthZ Probe',
     stack: 'Python / MCP Python SDK / Starlette / Terraform / AWS (ALB, ACM, Route 53, ECR, S3, DynamoDB, KMS)',
     role: [
-      ['形態', '就職作品'],
       ['開発期間', '2026年9月〜2027年1月(予定)'],
       ['状況', '開発中'],
     ],
@@ -82,7 +86,15 @@ export const works = [
       ['開発期間', '約4〜5ヶ月'],
       ['担当', 'マイコンへの書き込み(NFC認証・BLE通信・ライト制御)'],
     ],
-    media: { kind: 'image', src: nfcLight, alt: 'LighTouchのタイトルスライド', width: 1440, height: 810 },
+    media: {
+      kind: 'slides',
+      label: 'LighTouch の写真と動画',
+      slides: [
+        { kind: 'video', src: lightouchDemo, poster: lightouchDemoPoster, contain: true, bg: 'white', alt: 'LighTouch の動作。NFCタグをかざすとライトが点灯し、もう一度かざすと消灯する', caption: 'NFCタグをかざすと点灯し、もう一度かざすと消灯します' },
+        { kind: 'image', src: lightouchUsage, alt: '利用イメージのイラスト。スマホをかざして、自転車のライトを点灯する', width: 1280, height: 720, contain: true, bg: 'white', caption: '利用イメージ(イラスト)' },
+        { kind: 'image', src: nfcLight, alt: 'LighTouchのタイトルスライド', width: 1440, height: 810 },
+      ],
+    },
     body: [
       '鍵のように使えるスマートライトを開発しています。登録したNFCタグをかざしたときだけ点灯する仕組みで、AndroidアプリからBLEで接続して、設定と鍵の管理を行います。',
     ],
@@ -97,7 +109,14 @@ export const works = [
     role: [
       ['担当', 'C++による電子ペーパーへの描画'],
     ],
-    media: { kind: 'image', src: calendarEpaper, alt: '月表示の電子ペーパーカレンダー', width: 577, height: 432, contain: true },
+    media: {
+      kind: 'slides',
+      label: 'E-Paper Calendar の動画と写真',
+      slides: [
+        { kind: 'video', src: epaperDemo, poster: epaperDemoPoster, contain: true, bg: 'dark', alt: 'E-Paper Calendar の操作。画面のボタンに触れて、月の表示や週の表示を切り替える', caption: '画面に触れて、月や週の表示を切り替えています' },
+        { kind: 'image', src: calendarEpaper, alt: '月表示の電子ペーパーカレンダー', width: 577, height: 432, contain: true },
+      ],
+    },
     body: [
       'Googleカレンダーの最新の予定を表示する、M5Paper用のIoT電子ペーパーカレンダーです。サーバーが予定を画像にし、端末はETagで変更の有無を確かめて、変わっていないときは再描画を省いて電力を節約します。',
     ],

@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import ArchTabs from './ArchTabs'
 import Flow from './Flow'
 import Icon from './Icon'
+import MediaSlides from './MediaSlides'
 import InlineText from './InlineText'
 
 // Three.js は重いので、桃太郎の枠が必要になってから別ファイルとして読み込む
@@ -9,6 +10,7 @@ const MomotaroScene = lazy(() => import('./MomotaroScene'))
 
 function Media({ media }) {
   if (!media) return null
+  if (media.kind === 'slides') return <MediaSlides slides={media.slides} label={media.label} />
   if (media.kind === 'scene') {
     return (
       <Suspense fallback={<div className="media scene" role="img" aria-label={media.label} />}>
