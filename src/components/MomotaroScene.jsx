@@ -44,6 +44,7 @@ export default function MomotaroScene({ label, caption }) {
     const resize = () => {
       const w = box.clientWidth
       const h = box.clientHeight
+      if (!w || !h) return // スライドで隠れているあいだ(大きさ0)は、描き直さない
       renderer.setSize(w, h, false)
       camera.aspect = w / h
       camera.updateProjectionMatrix()
@@ -109,7 +110,7 @@ export default function MomotaroScene({ label, caption }) {
   return (
     <div className="media scene" ref={boxRef} role="img" aria-label={label}>
       <canvas ref={canvasRef} />
-      <p className="caption">{failed ? '3Dの表示を読み込めませんでした' : caption}</p>
+      {(failed || caption) && <p className="caption">{failed ? '3Dの表示を読み込めませんでした' : caption}</p>}
     </div>
   )
 }

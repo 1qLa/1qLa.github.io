@@ -3,6 +3,7 @@ import calendarEpaper from '../assets/works/calendar_epaper.png'
 import lightouchDemo from '../assets/works/lightouch_demo.mp4'
 import lightouchDemoPoster from '../assets/works/lightouch_demo_poster.jpg'
 import lightouchUsage from '../assets/works/lightouch_usage.jpg'
+import packetsTitle from '../assets/works/packets_title.jpg'
 import ecoDemo from '../assets/works/eco_demo.mp4'
 import ecoDemoPoster from '../assets/works/eco_demo_poster.jpg'
 import { siGithub } from 'simple-icons'
@@ -67,7 +68,14 @@ export const works = [
       ['開発期間', '約4〜5ヶ月'],
       ['担当', '企画発案、フロントエンド(3D描画・UIロジック全般)の実装'],
     ],
-    media: { kind: 'scene', label: 'ゲームの主人公の桃太郎が、野原を歩いている', caption: 'ゲームの3Dモデルが、ブラウザ上で動いています' },
+    media: {
+      kind: 'slides',
+      label: '昔々のパケットたち の3D表示と画像',
+      slides: [
+        { kind: 'scene', src: 'momotaro-scene', inset: true, bg: 'white', alt: 'ゲームの主人公の桃太郎が、野原を歩いている', caption: 'ゲームの3Dモデルが、ブラウザ上で動いています' },
+        { kind: 'image', src: packetsTitle, alt: '昔々のパケットたちのタイトル画像。ゲームで学ぶ楽しいネットワーク', width: 1280, height: 853, inset: true, bg: 'white' },
+      ],
+    },
     body: [
       '桃太郎の昔話を通して、ネットワークの基礎(IPアドレス、ルータ、スイッチ)を学べる3Dの学習ゲームです。企画を考え、フロントエンド(3D描画、衝突判定、UIロジック)を実装しました。',
       '学内展示でコンセプト賞を受賞し、CEATEC 2026 でも展示しました。',
@@ -90,7 +98,7 @@ export const works = [
       label: 'LighTouch の写真と動画',
       slides: [
         { kind: 'video', src: lightouchDemo, poster: lightouchDemoPoster, contain: true, bg: 'white', alt: 'LighTouch の動作。NFCタグをかざすとライトが点灯し、もう一度かざすと消灯する', caption: 'NFCタグをかざすと点灯し、もう一度かざすと消灯します' },
-        { kind: 'image', src: lightouchUsage, alt: '利用イメージのイラスト。スマホをかざして、自転車のライトを点灯する', width: 1280, height: 720, contain: true, bg: 'white', caption: '利用イメージ(イラスト)' },
+        { kind: 'image', src: lightouchUsage, alt: '利用イメージのイラスト。スマホをかざして、自転車のライトを点灯する', width: 1280, height: 720, contain: true, bg: 'white' },
         { kind: 'image', src: nfcLight, alt: 'LighTouchのタイトルスライド', width: 1440, height: 810, inset: true, bg: 'white' },
       ],
     },
