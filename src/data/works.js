@@ -3,8 +3,8 @@ import calendarEpaper from '../assets/works/calendar_epaper.png'
 import lightouchDemo from '../assets/works/lightouch_demo.mp4'
 import lightouchDemoPoster from '../assets/works/lightouch_demo_poster.jpg'
 import lightouchUsage from '../assets/works/lightouch_usage.jpg'
-import epaperDemo from '../assets/works/calendar_epaper_demo.mp4'
-import epaperDemoPoster from '../assets/works/calendar_epaper_demo_poster.jpg'
+import ecoDemo from '../assets/works/eco_demo.mp4'
+import ecoDemoPoster from '../assets/works/eco_demo_poster.jpg'
 import { siGithub } from 'simple-icons'
 import { genericPlay } from './icons'
 import { driftArch, mcpArch } from './arch'
@@ -20,7 +20,6 @@ export const works = [
   {
     id: 'aws-drift',
     featured: true,
-    tag: { label: '志望分野に近い作品' },
     title: '構成ドリフトの早期検知・通知手法に関する研究',
     stack: 'Terraform / AWS (Config, CloudTrail, EventBridge, SNS, SQS, Lambda, DynamoDB, Cognito, API Gateway, AgentCore Gateway, Secrets Manager) / Python',
     role: [
@@ -92,7 +91,7 @@ export const works = [
       slides: [
         { kind: 'video', src: lightouchDemo, poster: lightouchDemoPoster, contain: true, bg: 'white', alt: 'LighTouch の動作。NFCタグをかざすとライトが点灯し、もう一度かざすと消灯する', caption: 'NFCタグをかざすと点灯し、もう一度かざすと消灯します' },
         { kind: 'image', src: lightouchUsage, alt: '利用イメージのイラスト。スマホをかざして、自転車のライトを点灯する', width: 1280, height: 720, contain: true, bg: 'white', caption: '利用イメージ(イラスト)' },
-        { kind: 'image', src: nfcLight, alt: 'LighTouchのタイトルスライド', width: 1440, height: 810 },
+        { kind: 'image', src: nfcLight, alt: 'LighTouchのタイトルスライド', width: 1440, height: 810, inset: true, bg: 'white' },
       ],
     },
     body: [
@@ -104,16 +103,16 @@ export const works = [
   },
   {
     id: 'epaper-calendar',
-    title: 'E-Paper Calendar',
+    title: 'E.c.o.',
     stack: 'M5Paper (C++) / Python, FastAPI / Docker, Nginx',
     role: [
       ['担当', 'C++による電子ペーパーへの描画'],
     ],
     media: {
       kind: 'slides',
-      label: 'E-Paper Calendar の動画と写真',
+      label: 'E.c.o. の動画と写真',
       slides: [
-        { kind: 'video', src: epaperDemo, poster: epaperDemoPoster, contain: true, bg: 'dark', alt: 'E-Paper Calendar の操作。画面のボタンに触れて、月の表示や週の表示を切り替える', caption: '画面に触れて、月や週の表示を切り替えています' },
+        { kind: 'video', src: ecoDemo, poster: ecoDemoPoster, contain: true, bg: 'white', alt: 'E.c.o. の操作。画面のボタンに触れて、月の表示や週の表示を切り替える', caption: '画面に触れて、月や週の表示を切り替えています' },
         { kind: 'image', src: calendarEpaper, alt: '月表示の電子ペーパーカレンダー', width: 577, height: 432, contain: true },
       ],
     },

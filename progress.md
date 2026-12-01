@@ -138,3 +138,5 @@
 - スライドの順: LighTouch = 動作の動画 → 利用イメージ(イラスト)→ タイトルスライド。E-Paper Calendar = 操作の動画 → これまでの写真。
 - 確認: lint、テスト(25件)、ビルドが通った。Chrome をリモート操作して、PC幅(1100px)とスマホ幅(390px)で、動画が再生され、矢印で切り替わることを確認した。実機での確認はまだ。
 - 2026-12-01(本人の指示、未コミット): 名前を変えた。「MCP Authorization Checker」→「AuthZ Probe」(形態の行「就職作品」は削除)。「AWS Drift Detection and Slack Alerts」→「構成ドリフトの早期検知・通知手法に関する研究」、形態「ゼミでの個人研究」→「ゼミ研究」。works.js の id(aws-drift、mcp-authorization-checker)とリポジトリ名は、そのまま。
+- 2026-12-01(本人の指示、未コミット): (1) ゼミ研究のカードの札「志望分野に近い作品」を外した。(2) LighTouch の3枚目(タイトルスライド)を、1・2枚目と同じく、白い余白を取って小さく置いた(slides の inset、CSS で上下10%・左右14%の余白)。(3) 「E-Paper Calendar」を「E.c.o.」に改名し、動画を、本人のダウンロードフォルダの e.c.o.mp4(2026-12-01、1280x720、約22.5秒、17.6MB、周りに白い余白のある作り)に差し替えた。AVFoundation で、映像だけを H.264・約1.8Mbps に書き出し、4.8MB にした(音声は外した。画面の文字が読めることを確認)。ファイル名は eco_demo.mp4 / eco_demo_poster.jpg、旧 calendar_epaper_demo.* は削除。背景は白に。works.js の id(epaper-calendar)と GitHub リポジトリ名(calendar_epaper)は、そのまま。
+- 確認: lint、テスト(25件)、ビルドが通った。Chrome で PC幅・スマホ幅を撮り、動画の再生と、3枚目の余白を確認した。

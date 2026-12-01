@@ -157,9 +157,10 @@ section { padding: 52px 0 4px; }
 .slide { position: absolute; inset: 0; display: none; }
 .slide.is-on { display: block; }
 .slide.bg-white { background: #fff; }
-.slide.bg-dark { background: #3a2e26; }
 .slide img, .slide video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .slide img.contain, .slide video.contain { object-fit: contain; }
+/* 周りに白い余白を取って、小さく置く(動画など、余白のあるスライドとそろえる) */
+.slide img.inset { object-fit: contain; padding: 10% 14%; }
 .slide .caption { position: absolute; left: 10px; bottom: 30px; margin: 0; padding: 1px 8px; background: rgba(255, 253, 246, .9); border: 2px solid var(--ink); font-size: .72rem; line-height: 1.6; pointer-events: none; }
 .slide-play { position: absolute; top: 8px; right: 8px; z-index: 2; padding: 0 10px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font: inherit; font-size: .75rem; line-height: 1.8; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
 .slide-btn { position: absolute; top: 50%; z-index: 2; width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font: inherit; font-size: 1.5rem; line-height: 1; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }

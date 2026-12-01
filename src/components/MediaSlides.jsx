@@ -73,7 +73,7 @@ export default function MediaSlides({ slides, label }) {
               className={s.contain ? 'contain' : undefined}
             />
           ) : (
-            <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" className={s.contain ? 'contain' : undefined} />
+            <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" className={s.inset ? 'inset' : s.contain ? 'contain' : undefined} />
           )}
           {s.caption && <p className="caption">{s.caption}</p>}
           {s.kind === 'video' && i === index && (
