@@ -12,3 +12,10 @@ export const genericPlay = {
   hex: '2457D6',
   path: 'M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z',
 }
+
+// OAuth 2.1: ロゴではなく、鍵の形(一般的な図形)
+export const genericKey = {
+  title: 'Key',
+  hex: '64748B',
+  path: 'M8 4a5 5 0 0 0-1.1 9.88L7 14v2h2v2h2v2h4v-3.6l-4.12-4.12A5 5 0 0 0 8 4Zm-1 3.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z',
+}

@@ -103,7 +103,7 @@ export const works = [
       ],
     },
     body: [
-      '鍵のように使えるスマートライトを開発しています。登録したNFCタグをかざしたときだけ点灯する仕組みで、AndroidアプリからBLEで接続して、設定と鍵の管理を行います。',
+      '鍵のように使えるスマートライトを開発しました。登録したNFCタグをかざしたときだけ点灯する仕組みで、AndroidアプリからBLEで接続して、設定と鍵の管理を行います。',
     ],
     links: [
       { label: 'GitHub', href: 'https://github.com/1qLa/nfc_light', icon: siGithub },
